@@ -35,7 +35,7 @@ final class CustomerAccount implements Module
     public function register(): void
     {
         add_filter('wc_get_template', [$this, 'accountTemplate'], 20, 2);
-        add_action('woocommerce_before_template_part', [$this, 'openAccount'], 10, 1);
+        add_action('woocommerce_before_template_part', [$this, 'openAccount'], 10, 4);
         add_action('woocommerce_after_template_part', [$this, 'closeAccount'], 10, 1);
         add_action('woocommerce_account_dashboard', [$this, 'render']);
         add_action('wp_enqueue_scripts', [$this, 'enqueueStyles'], 30);
@@ -59,12 +59,21 @@ final class CustomerAccount implements Module
         return $path;
     }
 
-    public function openAccount(string $template): void
+    public function openAccount(string $template, mixed $templatePath, string $located, mixed $args): void
     {
         if ($template === 'myaccount/my-account.php' && is_user_logged_in()) {
             ++$this->accountDepth;
             // Keep the theme's account shell and its hooks inside our styling boundary.
             echo '<div class="pst-account">';
+            require __DIR__ . '/views/masthead.php';
+        }
+
+        if ($template === 'myaccount/view-order.php' && $this->accountDepth > 0) {
+            $order = is_array($args) ? ($args['order'] ?? null) : null;
+
+            if ($order instanceof WC_Order && $order->get_customer_id() === get_current_user_id()) {
+                require __DIR__ . '/views/order-overview.php';
+            }
         }
     }
 
@@ -109,18 +118,7 @@ final class CustomerAccount implements Module
             return;
         }
 
-        $results = wc_get_orders([
-            'type' => 'shop_order',
-            'customer_id' => $customerId,
-            'limit' => $settings['order_limit'],
-            'orderby' => 'date',
-            'order' => 'DESC',
-        ]);
-
-        $orders = array_filter(
-            $results,
-            static fn ($order): bool => $order instanceof WC_Order && $order->get_customer_id() === $customerId
-        );
+        $orders = AccountOrders::recent($customerId, $settings['order_limit']);
 
         require __DIR__ . '/views/recent-orders.php';
     }

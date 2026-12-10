@@ -1,32 +1,63 @@
 <?php
 
 use PixelStoreToolkit\Modules\CustomerAccount\AccountNavigation;
+use PixelStoreToolkit\Modules\CustomerAccount\AccountOrders;
 
 defined('ABSPATH') || exit;
 
-$name = trim(wp_get_current_user()->display_name);
+$customer = wp_get_current_user();
+$name = trim($customer->first_name ?: $customer->display_name);
 $menu = wc_get_account_menu_items();
-$shortcuts = array_intersect(['orders', 'edit-address', 'edit-account', 'downloads', 'payment-methods'], array_keys($menu));
+$shortcuts = array_intersect(['edit-address', 'edit-account', 'downloads', 'payment-methods'], array_keys($menu));
 ?>
 <div class="pst-account-dashboard">
     <header class="pst-account-hero">
         <div class="pst-account-hero__content">
-            <span class="pst-account-hero__label"><?php esc_html_e('پیشخوان حساب', 'pixel-store-toolkit'); ?></span>
-            <h2>
-                <?php
-                /* translators: %s: customer display name. */
-                $greeting = $name ? sprintf(__('سلام، %s', 'pixel-store-toolkit'), $name) : __('خوش آمدید', 'pixel-store-toolkit');
-                echo esc_html($greeting);
-                ?>
-            </h2>
-            <?php if (isset($menu['orders'])) : ?>
-                <a class="pst-account-hero__action" href="<?php echo esc_url(wc_get_account_endpoint_url('orders')); ?>">
-                    <?php esc_html_e('مشاهدهٔ سفارش‌ها', 'pixel-store-toolkit'); ?>
-                    <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
-                </a>
-            <?php endif; ?>
+            <span class="pst-account-symbol dashicons dashicons-dashboard" aria-hidden="true"></span>
+            <div>
+                <h2>
+                    <?php
+                    /* translators: %s: customer first name or display name. */
+                    $greeting = $name ? sprintf(__('سلام، %s', 'pixel-store-toolkit'), $name) : __('خوش آمدید', 'pixel-store-toolkit');
+                    echo esc_html($greeting);
+                    ?>
+                </h2>
+                <p><?php esc_html_e('سفارش‌های اخیر و تنظیمات حسابت اینجاست.', 'pixel-store-toolkit'); ?></p>
+            </div>
         </div>
+        <?php if (isset($menu['orders'])) : ?>
+            <a class="pst-account-hero__action" href="<?php echo esc_url(wc_get_account_endpoint_url('orders')); ?>">
+                <?php esc_html_e('مشاهدهٔ سفارش‌ها', 'pixel-store-toolkit'); ?>
+                <span class="dashicons dashicons-arrow-left-alt2" aria-hidden="true"></span>
+            </a>
+        <?php endif; ?>
     </header>
+
+    <?php if (isset($menu['orders']) && $customer->ID > 0) : ?>
+        <dl class="pst-account-figures">
+            <div>
+                <span class="pst-account-symbol pst-account-symbol--neutral dashicons dashicons-clipboard" aria-hidden="true"></span>
+                <dt><?php esc_html_e('همهٔ سفارش‌ها', 'pixel-store-toolkit'); ?></dt>
+                <dd><?php echo esc_html(number_format_i18n(AccountOrders::count($customer->ID, array_keys(wc_get_order_statuses())))); ?></dd>
+            </div>
+            <div>
+                <span class="pst-account-symbol pst-account-symbol--pending dashicons dashicons-clock" aria-hidden="true"></span>
+                <dt><?php esc_html_e('در حال انجام', 'pixel-store-toolkit'); ?></dt>
+                <dd><?php echo esc_html(number_format_i18n(AccountOrders::count($customer->ID, ['wc-processing']))); ?></dd>
+            </div>
+            <div>
+                <span class="pst-account-symbol pst-account-symbol--success dashicons dashicons-yes-alt" aria-hidden="true"></span>
+                <dt><?php esc_html_e('تکمیل‌شده', 'pixel-store-toolkit'); ?></dt>
+                <dd><?php echo esc_html(number_format_i18n(AccountOrders::count($customer->ID, ['wc-completed']))); ?></dd>
+            </div>
+        </dl>
+    <?php endif; ?>
+
+    <?php
+    do_action('woocommerce_account_dashboard');
+    do_action('woocommerce_before_my_account');
+    do_action('woocommerce_after_my_account');
+    ?>
 
     <?php if ($shortcuts) : ?>
         <nav class="pst-account-shortcuts" aria-label="<?php esc_attr_e('دسترسی سریع', 'pixel-store-toolkit'); ?>">
@@ -39,10 +70,4 @@ $shortcuts = array_intersect(['orders', 'edit-address', 'edit-account', 'downloa
             <?php endforeach; ?>
         </nav>
     <?php endif; ?>
-
-    <?php
-    do_action('woocommerce_account_dashboard');
-    do_action('woocommerce_before_my_account');
-    do_action('woocommerce_after_my_account');
-    ?>
 </div>

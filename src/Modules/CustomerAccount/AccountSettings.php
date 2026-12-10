@@ -10,7 +10,7 @@ final class AccountSettings
     public const OPTION = 'pixel_store_toolkit_customer_account';
     public const ORDER_LIMITS = [3, 5, 8];
     private const DEFAULTS = [
-        'accent_color' => '#413ca3',
+        'accent_color' => '#087b6c',
         'recent_orders' => '1',
         'order_limit' => 3,
     ];

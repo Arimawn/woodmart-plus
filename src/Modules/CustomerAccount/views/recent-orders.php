@@ -1,5 +1,7 @@
 <?php
 
+use PixelStoreToolkit\Modules\CustomerAccount\AccountOrders;
+
 defined('ABSPATH') || exit;
 ?>
 <section class="pst-account-orders">
@@ -20,12 +22,7 @@ defined('ABSPATH') || exit;
                 <?php
                 $date = $order->get_date_created();
                 $status = $order->get_status();
-                $tone = match ($status) {
-                    'completed' => 'success',
-                    'pending', 'on-hold' => 'pending',
-                    'failed', 'cancelled' => 'error',
-                    default => 'neutral',
-                };
+                $tone = AccountOrders::statusTone($status);
                 ?>
                 <li class="pst-account-orders__item">
                     <a class="pst-account-orders__number" href="<?php echo esc_url($order->get_view_order_url()); ?>">

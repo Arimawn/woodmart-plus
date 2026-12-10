@@ -1,27 +1,42 @@
 .pst-account,
 .pst-account-dashboard {
-    --pst-accent: #413ca3;
-    --pst-ink: #1c2234;
-    --pst-muted: #586176;
-    --pst-border: #e2e5ef;
+    --pst-accent: #087b6c;
+    --pst-ink: #172f30;
+    --pst-muted: #526565;
+    --pst-border: #dce7e4;
     --pst-paper: #fff;
-    --pst-soft: #f5f6fb;
+    --pst-soft: #f2f7f5;
     --pst-tint: color-mix(in srgb, var(--pst-accent) 9%, white);
-    --pst-accent-ink: color-mix(in srgb, var(--pst-accent) 38%, #151627);
+    --pst-accent-ink: color-mix(in srgb, var(--pst-accent) 38%, #102725);
+    --pst-radius: 16px;
+    --pst-gap: clamp(0.75rem, 2vw, 1.15rem);
+    color: var(--pst-ink);
     font-family: inherit;
 }
 
+.pst-account {
+    padding: var(--pst-gap);
+    border: 1px solid var(--pst-border);
+    border-radius: 22px;
+    background: var(--pst-soft);
+}
+
 .pst-account :where(a, button, input, select, textarea):focus-visible {
-    outline: 2px solid var(--pst-accent-ink);
+    outline: 2px solid var(--pst-accent-ink, #17564d);
     outline-offset: 3px;
 }
 
 .pst-account:has(> .pst-account-sidebar),
 .pst-account > .wd-my-account-wrapper:has(> .wd-my-account-sidebar) {
     display: grid;
-    grid-template-columns: minmax(12rem, 15.5rem) minmax(0, 1fr);
-    gap: clamp(1rem, 3vw, 2rem);
+    grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+    gap: var(--pst-gap);
     align-items: start;
+}
+
+.pst-account > .wd-my-account-wrapper,
+.pst-account-masthead {
+    grid-column: 1 / -1;
 }
 
 .pst-account > .woocommerce-MyAccount-content,
@@ -32,32 +47,102 @@
     margin: 0;
 }
 
+.pst-account-masthead,
+.pst-account-sidebar,
+.pst-account-hero,
+.pst-account-order-overview,
+.pst-account-orders,
+.pst-account-figures > div {
+    border: 1px solid var(--pst-border);
+    border-radius: var(--pst-radius);
+    background: var(--pst-paper);
+}
+
+.pst-account-masthead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding: 0.8rem 1rem;
+}
+
+.pst-account-masthead__location,
+.pst-account-hero__content,
+.pst-account-order-overview__title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.pst-account-masthead__location strong {
+    display: block;
+    font-size: 0.96rem;
+    overflow-wrap: anywhere;
+}
+
+.pst-account .pst-account-masthead a,
+.pst-account .pst-account-profile a {
+    color: var(--pst-muted);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.pst-account .pst-account-masthead a:hover,
+.pst-account .pst-account-profile a:hover {
+    color: var(--pst-accent-ink, #17564d);
+    text-decoration: underline;
+}
+
+.pst-account-masthead .pst-account-masthead__shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.65rem;
+    border: 1px solid var(--pst-border);
+    border-radius: 9px;
+}
+
+.pst-account-masthead__shop .dashicons {
+    font-size: 17px;
+}
+
+.pst-account .pst-account-symbol,
+.pst-account-dashboard .pst-account-symbol {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 11px;
+    background: var(--pst-soft);
+    background: var(--pst-tint);
+    color: var(--pst-accent-ink, #17564d);
+    font-size: 19px;
+    line-height: 1;
+}
+
 .pst-account-sidebar {
     min-width: 0;
     overflow: hidden;
-    border: 1px solid var(--pst-border);
-    border-radius: 20px;
-    background: var(--pst-paper);
-    color: var(--pst-ink);
 }
 
 .pst-account-profile {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 1rem;
+    gap: 0.65rem;
+    padding: 0.9rem;
     border-block-end: 1px solid var(--pst-border);
-    background: var(--pst-soft);
-    background: var(--pst-tint);
 }
 
 .pst-account-profile__avatar {
     display: grid;
     place-items: center;
-    flex: 0 0 2.7rem;
-    min-block-size: 2.7rem;
-    border-radius: 13px;
-    background: var(--pst-accent-ink, #38348a);
+    flex: 0 0 2.5rem;
+    min-block-size: 2.5rem;
+    border-radius: 10px;
+    background: var(--pst-accent-ink, #17564d);
     color: white;
     font-size: 1.15rem;
     font-weight: 700;
@@ -68,14 +153,9 @@
 }
 
 .pst-account-profile strong,
-.pst-account-profile > div > span {
+.pst-account-profile a {
     display: block;
     overflow-wrap: anywhere;
-}
-
-.pst-account-profile > div > span {
-    color: var(--pst-muted);
-    font-size: 0.82rem;
 }
 
 .pst-account-sidebar .pst-account-nav {
@@ -86,8 +166,8 @@
 
 .pst-account-sidebar .pst-account-nav .pst-account-nav__list {
     display: grid;
-    gap: 0.25rem;
-    padding: 0.55rem;
+    gap: 0.2rem;
+    padding: 0.45rem;
     margin: 0;
     border: 0;
     list-style: none;
@@ -101,14 +181,15 @@
 .pst-account-sidebar .pst-account-nav .pst-account-nav__list > li > a {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    min-height: 2.75rem;
-    padding: 0.6rem 0.75rem;
+    gap: 0.52rem;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.65rem;
     border: 0;
-    border-radius: 10px;
+    border-inline-start: 2px solid transparent;
+    border-radius: 9px;
     background: none;
     color: var(--pst-muted);
-    font-weight: 600;
+    font-weight: 570;
     line-height: 1.4;
     text-decoration: none;
 }
@@ -123,20 +204,23 @@
 .pst-account-sidebar .pst-account-nav .pst-account-nav__list > li > a[aria-current="page"] {
     background: var(--pst-soft);
     background: var(--pst-tint);
-    color: var(--pst-accent-ink, #38348a);
+    color: var(--pst-accent-ink, #17564d);
+}
+
+.pst-account-sidebar .pst-account-nav .pst-account-nav__list > li > a[aria-current="page"] {
+    border-inline-start-color: var(--pst-accent);
 }
 
 .pst-account-sidebar .pst-account-nav .dashicons {
     flex: 0 0 auto;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 20px;
 }
 
 .pst-account-dashboard {
     display: grid;
-    gap: 1.1rem;
+    gap: var(--pst-gap);
     min-width: 0;
-    color: var(--pst-ink);
 }
 
 .pst-account-dashboard > .wd-my-account-links {
@@ -144,114 +228,138 @@
 }
 
 .pst-account-hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    min-height: 9.5rem;
-    padding: clamp(1rem, 3.5vw, 2rem);
-    border-radius: 20px;
-    background: #222043;
-    background: linear-gradient(120deg, #1d203b, color-mix(in srgb, var(--pst-accent) 38%, #1d203b));
-    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
 }
 
-.pst-account-hero::before,
-.pst-account-hero::after {
-    position: absolute;
-    z-index: -1;
-    inset-inline-end: -2.6rem;
-    inset-block-start: -8rem;
-    inline-size: 18rem;
-    block-size: 18rem;
-    border: 1px solid #ffffff3d;
-    border-radius: 36%;
-    transform: rotate(28deg);
-    content: "";
-    pointer-events: none;
+.pst-account-hero__content .pst-account-symbol {
+    width: 3rem;
+    height: 3rem;
+    font-size: 23px;
 }
 
-.pst-account-hero::after {
-    inset-inline-end: 0.25rem;
-    inset-block-start: -5rem;
-    transform: rotate(43deg);
-}
-
-.pst-account-hero__label {
-    color: #eeefff;
-    font-size: 0.86rem;
-    font-weight: 600;
-}
-
-.pst-account-hero h2 {
-    margin: 0.28rem 0 0.85rem;
-    color: #fff;
-    font-size: clamp(1.45rem, 1.12rem + 1.4vw, 2.1rem);
-    line-height: 1.35;
+.pst-account-dashboard .pst-account-hero h2 {
+    margin: 0 0 0.2rem;
+    color: var(--pst-ink);
+    font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.7rem);
+    line-height: 1.4;
     overflow-wrap: anywhere;
+}
+
+.pst-account-hero p {
+    margin: 0;
+    color: var(--pst-muted);
+    font-size: 0.86rem;
 }
 
 .pst-account-dashboard .pst-account-hero a.pst-account-hero__action {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    width: fit-content;
-    padding: 0.48rem 0.78rem;
-    border: 1px solid #ffffff6b;
+    gap: 0.35rem;
+    padding: 0.55rem 0.7rem;
     border-radius: 9px;
+    background: var(--pst-accent-ink, #17564d);
     color: #fff;
     font-size: 0.87rem;
-    font-weight: 600;
+    font-weight: 650;
     text-decoration: none;
 }
 
-.pst-account-hero .pst-account-hero__action:hover {
-    background: #ffffff25;
+.pst-account-dashboard .pst-account-hero a.pst-account-hero__action:hover {
+    background: var(--pst-ink);
     color: #fff;
 }
 
-.pst-account-hero .pst-account-hero__action:focus-visible {
-    outline-color: #fff;
+.pst-account-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.65rem;
+    margin: 0;
+}
+
+.pst-account-figures > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.65rem;
+    padding: 0.72rem;
+}
+
+.pst-account-figures > div .pst-account-symbol {
+    grid-row: span 2;
+}
+
+.pst-account-figures dt,
+.pst-account-order-overview dt {
+    color: var(--pst-muted);
+    font-size: 0.81rem;
+    font-weight: 500;
+}
+
+.pst-account-figures dd,
+.pst-account-order-overview dd {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.pst-account-dashboard .pst-account-symbol--neutral {
+    background: #e9f1fb;
+    color: #315586;
+}
+
+.pst-account-dashboard .pst-account-symbol--pending {
+    background: #fff1d7;
+    color: #76500f;
+}
+
+.pst-account-dashboard .pst-account-symbol--success {
+    background: #e2f5eb;
+    color: #206845;
 }
 
 .pst-account-shortcuts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-    gap: 0.65rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.55rem;
 }
 
-.pst-account .pst-account-dashboard .pst-account-shortcuts > a,
 .pst-account-dashboard nav.pst-account-shortcuts > a {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 3.5rem;
-    padding: 0.6rem;
+    gap: 0.4rem;
+    min-height: 3.1rem;
+    padding: 0.4rem;
     border: 1px solid var(--pst-border);
-    border-radius: 13px;
+    border-radius: 11px;
     background: var(--pst-paper);
     color: var(--pst-ink);
-    font-size: 0.91rem;
+    font-size: 0.85rem;
     font-weight: 600;
     line-height: 1.4;
     text-decoration: none;
 }
 
-.pst-account-dashboard .pst-account-shortcuts > a:hover {
-    border-color: var(--pst-accent-ink, #38348a);
-    color: var(--pst-accent-ink, #38348a);
+.pst-account-dashboard nav.pst-account-shortcuts > a:hover {
+    border-color: var(--pst-accent);
+    color: var(--pst-accent-ink, #17564d);
 }
 
 .pst-account-shortcuts .pst-account-shortcuts__icon {
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    inline-size: 2rem;
-    block-size: 2rem;
-    border-radius: 9px;
+    inline-size: 1.8rem;
+    block-size: 1.8rem;
+    border-radius: 7px;
     background: var(--pst-soft);
     background: var(--pst-tint);
-    color: var(--pst-accent-ink, #38348a);
-    font-size: 17px;
+    color: var(--pst-accent-ink, #17564d);
+    font-size: 16px;
     line-height: 1;
 }
 
@@ -271,35 +379,60 @@
     transform: none;
 }
 
-.pst-account-orders {
-    padding: clamp(0.9rem, 3vw, 1.4rem);
-    border: 1px solid var(--pst-border);
-    border-radius: 20px;
-    background: var(--pst-paper);
+.pst-account-orders,
+.pst-account-order-overview {
+    padding: clamp(0.9rem, 2.5vw, 1.15rem);
 }
 
-.pst-account-orders__header {
+.pst-account-order-overview {
+    margin-block-end: var(--pst-gap);
+}
+
+.pst-account-orders__header,
+.pst-account-order-overview > header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.65rem;
-    margin-block-end: 0.65rem;
+    gap: 0.55rem;
+    margin-block-end: 0.75rem;
 }
 
-.pst-account-dashboard .pst-account-orders .pst-account-orders__header h2 {
+.pst-account-dashboard .pst-account-orders .pst-account-orders__header h2,
+.pst-account .pst-account-order-overview h2 {
     margin: 0;
     color: var(--pst-ink);
-    font-size: 1.15rem;
+    font-size: 1.12rem;
 }
 
-.pst-account-dashboard .pst-account-orders .pst-account-orders__header a {
+.pst-account-dashboard .pst-account-orders .pst-account-orders__header a,
+.pst-account .pst-account-order-overview > header a {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: var(--pst-accent-ink, #38348a);
-    font-size: 0.88rem;
+    color: var(--pst-accent-ink, #17564d);
+    font-size: 0.85rem;
     text-decoration: none;
+}
+
+.pst-account-order-overview dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.pst-account-order-overview dl > div {
+    min-width: 0;
+    padding: 0.55rem 0.65rem;
+    border-radius: 9px;
+    background: var(--pst-soft);
+    overflow-wrap: anywhere;
+}
+
+.pst-account-order-overview__title .pst-account-orders__status {
+    display: inline-block;
+    margin-block-start: 0.25rem;
 }
 
 .pst-account-orders__list {
@@ -312,11 +445,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 0.9fr));
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
     margin: 0;
-    padding: 0.84rem 0;
+    padding: 0.72rem 0;
     border-block-start: 1px solid var(--pst-border);
-    font-size: 0.9rem;
+    font-size: 0.87rem;
 }
 
 .pst-account-orders__item time {
@@ -335,44 +468,44 @@
 
 .pst-account-orders__status {
     width: fit-content;
-    padding: 0.2rem 0.5rem;
-    border-radius: 7px;
-    background: #eceef8;
-    color: #414978;
-    font-size: 0.82rem;
+    padding: 0.16rem 0.48rem;
+    border-radius: 99px;
+    background: #e9f1fb;
+    color: #315586;
+    font-size: 0.8rem;
     line-height: 1.4;
 }
 
 .pst-account-orders__status--success {
-    background: #e5f6eb;
-    color: #16673c;
+    background: #e2f5eb;
+    color: #206845;
 }
 
 .pst-account-orders__status--pending {
-    background: #fff0d6;
-    color: #79500f;
+    background: #fff1d7;
+    color: #76500f;
 }
 
 .pst-account-orders__status--error {
-    background: #fcecec;
-    color: #913636;
+    background: #faeaea;
+    color: #87373b;
 }
 
 .pst-account-orders__empty {
     margin: 0;
-    padding: 0.65rem 0;
+    padding: 0.55rem 0;
     color: var(--pst-muted);
 }
 
 .pst-account .woocommerce-MyAccount-content :where(
-    .woocommerce-MyAccount-orders,
     .woocommerce-table--order-details,
     .woocommerce-EditAccountForm,
     .woocommerce-address-fields,
     .woocommerce-Address
 ) {
     border: 1px solid var(--pst-border);
-    border-radius: 15px;
+    border-radius: 13px;
+    background: var(--pst-paper);
 }
 
 .pst-account .woocommerce-MyAccount-content :where(
@@ -380,12 +513,60 @@
     .woocommerce-address-fields,
     .woocommerce-Address
 ) {
-    padding: clamp(0.75rem, 3vw, 1.25rem);
+    padding: clamp(0.75rem, 3vw, 1.1rem);
 }
 
 .pst-account .woocommerce-MyAccount-content :where(.woocommerce-MyAccount-orders, .woocommerce-table--order-details) {
     border-collapse: separate;
-    border-spacing: 0;
+}
+
+.pst-account .woocommerce-MyAccount-content table.woocommerce-MyAccount-orders {
+    border: 0;
+    border-spacing: 0 0.5rem;
+    background: transparent;
+}
+
+.pst-account table.woocommerce-MyAccount-orders thead th {
+    padding: 0.4rem 0.6rem;
+    background: transparent;
+    color: var(--pst-muted);
+}
+
+.pst-account table.woocommerce-MyAccount-orders tbody tr > :is(td, th) {
+    border-block: 1px solid var(--pst-border);
+    background: var(--pst-paper);
+}
+
+.pst-account table.woocommerce-MyAccount-orders tbody tr > :first-child {
+    border-inline-start: 1px solid var(--pst-border);
+    border-start-start-radius: 11px;
+    border-end-start-radius: 11px;
+}
+
+.pst-account table.woocommerce-MyAccount-orders tbody tr > :last-child {
+    border-inline-end: 1px solid var(--pst-border);
+    border-start-end-radius: 11px;
+    border-end-end-radius: 11px;
+}
+
+.pst-account .woocommerce-MyAccount-content .woocommerce-EditAccountForm fieldset {
+    padding: 0.85rem;
+    border: 1px solid var(--pst-border);
+    border-radius: 11px;
+    background: var(--pst-soft);
+}
+
+.pst-account .woocommerce-MyAccount-content .woocommerce-info {
+    display: flow-root;
+    border: 1px solid var(--pst-border);
+    border-inline-start: 3px solid var(--pst-accent);
+    border-radius: 10px;
+    background: var(--pst-paper);
+    color: var(--pst-ink);
+}
+
+.pst-account .woocommerce-MyAccount-content .woocommerce-info :where(a, a.button) {
+    color: var(--pst-accent-ink, #17564d);
 }
 
 @media (max-width: 780px) {
@@ -395,13 +576,86 @@
     }
 
     .pst-account-sidebar .pst-account-nav .pst-account-nav__list {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .pst-account-sidebar .pst-account-nav .pst-account-nav__list > li {
+        flex: 0 0 auto;
+    }
+
+    .pst-account-sidebar .pst-account-profile {
+        display: none;
+    }
+
+    .pst-account table.woocommerce-MyAccount-orders tbody tr > :is(td, th) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem 0.65rem;
+        padding: 0.45rem 0.65rem;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: 0.88rem;
+    }
+
+    .pst-account table.woocommerce-MyAccount-orders tbody tr > td::before {
+        content: attr(data-title);
+        float: none;
+        color: var(--pst-muted);
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .pst-account table.woocommerce-MyAccount-orders tbody tr > .woocommerce-orders-table__cell-order-number {
+        padding-block: 0.6rem;
+        border-block-end: 1px solid var(--pst-border);
+        background: var(--pst-soft);
+    }
+
+    .pst-account table.woocommerce-MyAccount-orders tbody tr {
+        overflow: hidden;
+        border: 1px solid var(--pst-border);
+        border-radius: 11px;
+        background: var(--pst-paper);
     }
 }
 
 @media (max-width: 480px) {
+    .pst-account-masthead__shop-label {
+        display: none;
+    }
+
     .pst-account-orders__list > .pst-account-orders__item {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pst-account-figures {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem;
+    }
+
+    .pst-account-figures > div {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        gap: 0.15rem;
+        padding: 0.5rem;
+    }
+
+    .pst-account-figures > div .pst-account-symbol {
+        grid-row: auto;
+        width: 1.65rem;
+        height: 1.65rem;
+        border-radius: 7px;
+        font-size: 15px;
+    }
+
+    .pst-account-figures dt {
+        font-size: 0.73rem;
+        line-height: 1.45;
     }
 
     .pst-account-orders__item time,

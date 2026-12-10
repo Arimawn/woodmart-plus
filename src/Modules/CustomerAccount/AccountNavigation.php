@@ -38,16 +38,24 @@ final class AccountNavigation
         };
     }
 
-    public static function hasEndpoint(): bool
+    public static function activeItem(array $items): string
     {
         global $wp;
 
         foreach (array_keys($wp->query_vars ?? []) as $key) {
-            if ($key !== 'pagename' && has_action('woocommerce_account_' . $key . '_endpoint')) {
-                return true;
+            if ($key === 'pagename' || !has_action('woocommerce_account_' . $key . '_endpoint')) {
+                continue;
             }
+
+            $item = match ($key) {
+                'view-order' => 'orders',
+                'add-payment-method' => 'payment-methods',
+                default => $key,
+            };
+
+            return isset($items[$item]) ? $item : '';
         }
 
-        return is_wc_endpoint_url();
+        return is_wc_endpoint_url() ? '' : 'dashboard';
     }
 }

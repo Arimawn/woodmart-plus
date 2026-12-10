@@ -7,7 +7,7 @@ settings_errors();
 $option = AccountSettings::OPTION;
 ?>
 <div class="pst-admin-account-grid">
-    <form class="pst-admin-form" method="post" action="<?php echo esc_url(admin_url('options.php')); ?>">
+    <form class="pst-admin-form" id="pst-admin-account-form" method="post" action="<?php echo esc_url(admin_url('options.php')); ?>">
         <?php settings_fields(AccountSettings::GROUP); ?>
         <section class="pst-admin-card pst-admin-settings">
             <div class="pst-admin-settings__header">
@@ -49,9 +49,6 @@ $option = AccountSettings::OPTION;
                 </select>
             </label>
 
-            <div class="pst-admin-form__actions">
-                <?php submit_button(__('ذخیرهٔ تنظیمات حساب', 'pixel-store-toolkit'), 'primary pst-admin-save', 'submit', false); ?>
-            </div>
         </section>
     </form>
 
