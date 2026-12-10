@@ -8,18 +8,12 @@ use PixelStoreToolkit\Module;
 
 final class ModuleSettings
 {
-    private const OPTION = 'pixel_store_toolkit_modules';
-    private const PAGE = 'pixel-store-toolkit';
+    public const OPTION = 'pixel_store_toolkit_modules';
+    public const GROUP = 'pixel-store-toolkit-modules';
 
     /** @param list<Module> $modules */
     public function __construct(private array $modules)
     {
-    }
-
-    public function register(): void
-    {
-        add_action('admin_menu', [$this, 'addMenu']);
-        add_action('admin_init', [$this, 'registerSetting']);
     }
 
     public function isEnabled(Module $module): bool
@@ -34,21 +28,15 @@ final class ModuleSettings
         return $module->enabledByDefault();
     }
 
-    public function addMenu(): void
+    /** @return list<Module> */
+    public function modules(): array
     {
-        add_submenu_page(
-            'woocommerce',
-            __('ابزارهای فروشگاه پیکسل', 'pixel-store-toolkit'),
-            __('ابزارهای فروشگاه پیکسل', 'pixel-store-toolkit'),
-            'manage_options',
-            self::PAGE,
-            [$this, 'render']
-        );
+        return $this->modules;
     }
 
     public function registerSetting(): void
     {
-        register_setting(self::PAGE, self::OPTION, [
+        register_setting(self::GROUP, self::OPTION, [
             'type' => 'array',
             'sanitize_callback' => [$this, 'sanitize'],
             'show_in_rest' => false,
@@ -74,35 +62,5 @@ final class ModuleSettings
         }
 
         return $values;
-    }
-
-    public function render(): void
-    {
-        if (!current_user_can('manage_options')) {
-            return;
-        }
-        ?>
-        <div class="wrap">
-            <h1><?php esc_html_e('ابزارهای فروشگاه پیکسل', 'pixel-store-toolkit'); ?></h1>
-            <form method="post" action="<?php echo esc_url(admin_url('options.php')); ?>">
-                <?php settings_fields(self::PAGE); ?>
-                <fieldset>
-                    <legend><?php esc_html_e('ماژول‌های فعال', 'pixel-store-toolkit'); ?></legend>
-                    <?php foreach ($this->modules as $module) : ?>
-                        <?php $fieldName = self::OPTION . '[' . $module->id() . ']'; ?>
-                        <p>
-                            <input type="hidden" name="<?php echo esc_attr($fieldName); ?>" value="0">
-                            <label>
-                                <input type="checkbox" name="<?php echo esc_attr($fieldName); ?>" value="1"
-                                    <?php checked($this->isEnabled($module)); ?>>
-                                <?php echo esc_html($module->label()); ?>
-                            </label>
-                        </p>
-                    <?php endforeach; ?>
-                </fieldset>
-                <?php submit_button(); ?>
-            </form>
-        </div>
-        <?php
     }
 }

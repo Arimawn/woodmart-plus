@@ -9,8 +9,12 @@ use WC_Order;
 
 final class CustomerAccount implements Module
 {
-    public function __construct(private string $pluginFile)
-    {
+    private int $accountDepth = 0;
+
+    public function __construct(
+        private string $pluginFile,
+        private AccountSettings $settings
+    ) {
     }
 
     public function id(): string
@@ -20,7 +24,7 @@ final class CustomerAccount implements Module
 
     public function label(): string
     {
-        return __('خلاصهٔ سفارش‌ها در حساب مشتری', 'pixel-store-toolkit');
+        return __('پنل حساب مشتری', 'pixel-store-toolkit');
     }
 
     public function enabledByDefault(): bool
@@ -30,23 +34,64 @@ final class CustomerAccount implements Module
 
     public function register(): void
     {
+        add_filter('wc_get_template', [$this, 'accountTemplate'], 20, 2);
+        add_action('woocommerce_before_template_part', [$this, 'openAccount'], 10, 1);
+        add_action('woocommerce_after_template_part', [$this, 'closeAccount'], 10, 1);
         add_action('woocommerce_account_dashboard', [$this, 'render']);
-        add_action('wp_enqueue_scripts', [$this, 'enqueueStyles']);
+        add_action('wp_enqueue_scripts', [$this, 'enqueueStyles'], 30);
+    }
+
+    public function accountTemplate(string $path, string $template): string
+    {
+        if (!is_user_logged_in()) {
+            return $path;
+        }
+
+        // A theme layout builder may render the dashboard outside the standard account wrapper.
+        if ($template === 'myaccount/dashboard.php' && ($this->accountDepth > 0 || is_account_page())) {
+            return __DIR__ . '/views/dashboard.php';
+        }
+
+        if ($template === 'myaccount/navigation.php' && $this->accountDepth > 0) {
+            return __DIR__ . '/views/navigation.php';
+        }
+
+        return $path;
+    }
+
+    public function openAccount(string $template): void
+    {
+        if ($template === 'myaccount/my-account.php' && is_user_logged_in()) {
+            ++$this->accountDepth;
+            // Keep the theme's account shell and its hooks inside our styling boundary.
+            echo '<div class="pst-account">';
+        }
+    }
+
+    public function closeAccount(string $template): void
+    {
+        if ($template === 'myaccount/my-account.php' && $this->accountDepth > 0) {
+            echo '</div>';
+            --$this->accountDepth;
+        }
     }
 
     public function enqueueStyles(): void
     {
-        if (!is_user_logged_in() || !is_account_page() || is_wc_endpoint_url()) {
+        if (!is_user_logged_in() || !is_account_page() || is_wc_endpoint_url('lost-password')) {
             return;
         }
 
+        $handle = 'pixel-store-toolkit-customer-account';
         $asset = 'assets/css/customer-account.css';
         wp_enqueue_style(
-            'pixel-store-toolkit-customer-account',
+            $handle,
             plugins_url($asset, $this->pluginFile),
-            [],
+            ['dashicons'],
             (string) filemtime(dirname($this->pluginFile) . '/' . $asset)
         );
+        $accent = $this->settings->get()['accent_color'];
+        wp_add_inline_style($handle, '.pst-account, .pst-account-dashboard { --pst-accent: ' . $accent . '; }');
     }
 
     public function render(): void
@@ -57,10 +102,17 @@ final class CustomerAccount implements Module
             return;
         }
 
+        $settings = $this->settings->get();
+        $menu = wc_get_account_menu_items();
+
+        if ($settings['recent_orders'] !== '1' || !isset($menu['orders'])) {
+            return;
+        }
+
         $results = wc_get_orders([
             'type' => 'shop_order',
             'customer_id' => $customerId,
-            'limit' => 3,
+            'limit' => $settings['order_limit'],
             'orderby' => 'date',
             'order' => 'DESC',
         ]);

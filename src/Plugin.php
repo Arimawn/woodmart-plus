@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace PixelStoreToolkit;
 
+use PixelStoreToolkit\Admin\AdminMenu;
 use PixelStoreToolkit\Admin\ModuleSettings;
+use PixelStoreToolkit\Modules\CustomerAccount\AccountSettings;
 use PixelStoreToolkit\Modules\CustomerAccount\CustomerAccount;
 
 final class Plugin
@@ -20,13 +22,13 @@ final class Plugin
             return;
         }
 
-        $modules = [
-            new CustomerAccount($this->pluginFile),
-        ];
+        $accountSettings = new AccountSettings();
+        $account = new CustomerAccount($this->pluginFile, $accountSettings);
+        $modules = [$account];
         $settings = new ModuleSettings($modules);
 
         if (is_admin()) {
-            $settings->register();
+            (new AdminMenu($this->pluginFile, $settings, $account, $accountSettings))->register();
         }
 
         foreach ($modules as $module) {
