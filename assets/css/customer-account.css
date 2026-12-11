@@ -9,16 +9,14 @@
     --pst-tint: color-mix(in srgb, var(--pst-accent) 9%, white);
     --pst-accent-ink: color-mix(in srgb, var(--pst-accent) 38%, #102725);
     --pst-radius: 16px;
-    --pst-gap: clamp(0.75rem, 2vw, 1.15rem);
+    --pst-gap: clamp(0.75rem, 2vw, 1.5rem);
     color: var(--pst-ink);
     font-family: inherit;
 }
 
 .pst-account {
-    padding: var(--pst-gap);
-    border: 1px solid var(--pst-border);
-    border-radius: 22px;
-    background: var(--pst-soft);
+    max-inline-size: 81.25rem;
+    margin-inline: auto;
 }
 
 .pst-account :where(a, button, input, select, textarea):focus-visible {
@@ -26,25 +24,60 @@
     outline-offset: 3px;
 }
 
-.pst-account:has(> .pst-account-sidebar),
-.pst-account > .wd-my-account-wrapper:has(> .wd-my-account-sidebar) {
+.pst-account,
+.pst-account > .wd-my-account-wrapper {
     display: grid;
-    grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--pst-gap);
     align-items: start;
 }
 
-.pst-account > .wd-my-account-wrapper,
-.pst-account-masthead {
+.pst-account > :not(.pst-account-sidebar, .woocommerce-MyAccount-content) {
     grid-column: 1 / -1;
+}
+
+.pst-account > .wd-my-account-wrapper > .wd-my-account-sidebar {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding-inline-end: 0;
+    border-inline-end: 0;
+}
+
+.pst-account > .wd-my-account-wrapper > .wd-my-account-sidebar > .woocommerce-MyAccount-title {
+    display: none;
 }
 
 .pst-account > .woocommerce-MyAccount-content,
 .pst-account > .wd-my-account-wrapper > .woocommerce-MyAccount-content {
+    grid-column: 1 / -1;
     width: auto;
     min-width: 0;
     float: none;
     margin: 0;
+}
+
+@media (min-width: 781px) {
+    .pst-account,
+    .pst-account > .wd-my-account-wrapper {
+        grid-template-columns: clamp(12.5rem, 22%, 17.5rem) minmax(0, 1fr);
+    }
+
+    /* WoodMart's grid children normally span 3 and 9 of the theme's 12 tracks. */
+    .pst-account > .pst-account-sidebar,
+    .pst-account > .wd-my-account-wrapper > .wd-my-account-sidebar {
+        grid-column: 1 / 2;
+    }
+
+    .pst-account > .woocommerce-MyAccount-content,
+    .pst-account > .wd-my-account-wrapper > .woocommerce-MyAccount-content {
+        grid-column: 2 / 3;
+    }
+
+    .pst-account-sidebar .pst-account-nav .pst-account-nav__list > .woocommerce-MyAccount-navigation-link--customer-logout {
+        padding-block-start: 0.4rem;
+        margin-block-start: 0.3rem;
+        border-block-start: 1px solid var(--pst-border);
+    }
 }
 
 .pst-account-masthead,
@@ -132,7 +165,7 @@
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.9rem;
+    padding: 1rem;
     border-block-end: 1px solid var(--pst-border);
 }
 
@@ -223,7 +256,7 @@
     min-width: 0;
 }
 
-.pst-account-dashboard > .wd-my-account-links {
+.pst-account-dashboard > .wd-my-account-links.wd-nav-my-acc {
     display: none;
 }
 
@@ -570,11 +603,6 @@
 }
 
 @media (max-width: 780px) {
-    .pst-account:has(> .pst-account-sidebar),
-    .pst-account > .wd-my-account-wrapper:has(> .wd-my-account-sidebar) {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .pst-account-sidebar .pst-account-nav .pst-account-nav__list {
         display: flex;
         overflow-x: auto;

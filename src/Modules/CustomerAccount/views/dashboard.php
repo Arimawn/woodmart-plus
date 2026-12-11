@@ -2,6 +2,7 @@
 
 use PixelStoreToolkit\Modules\CustomerAccount\AccountNavigation;
 use PixelStoreToolkit\Modules\CustomerAccount\AccountOrders;
+use PixelStoreToolkit\Modules\CustomerAccount\WoodMartAccountLayout;
 
 defined('ABSPATH') || exit;
 
@@ -54,7 +55,7 @@ $shortcuts = array_intersect(['edit-address', 'edit-account', 'downloads', 'paym
     <?php endif; ?>
 
     <?php
-    do_action('woocommerce_account_dashboard');
+    WoodMartAccountLayout::renderDashboardExtensions();
     do_action('woocommerce_before_my_account');
     do_action('woocommerce_after_my_account');
     ?>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pixel Store Toolkit
  * Description: Optional store modules for WooCommerce.
- * Version: 0.3.1
+ * Version: 0.3.2
  * Requires PHP: 8.0
  * Requires Plugins: woocommerce
  * Update URI: false

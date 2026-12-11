@@ -14,6 +14,26 @@ final class WoodMartAccountLayout
         add_filter('the_content', [$this, 'renderAccountPage'], PHP_INT_MAX);
     }
 
+    public static function renderDashboardExtensions(): void
+    {
+        $hook = 'woocommerce_account_dashboard';
+        $links = 'woodmart_my_account_links';
+        $priority = has_action($hook, $links);
+
+        if ($priority === false) {
+            do_action($hook);
+            return;
+        }
+
+        remove_action($hook, $links, $priority);
+
+        try {
+            do_action($hook);
+        } finally {
+            add_action($hook, $links, $priority);
+        }
+    }
+
     public function selectAccountLayout(mixed $layoutId): mixed
     {
         if (!is_numeric($layoutId) || (int) $layoutId <= 0 || !$this->isCustomerAccountPage()) {
