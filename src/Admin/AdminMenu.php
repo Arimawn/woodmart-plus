@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace PixelStoreToolkit\Admin;
 
 use PixelStoreToolkit\Module;
+use PixelStoreToolkit\Modules\CustomerAccount\AccountNavigation;
 use PixelStoreToolkit\Modules\CustomerAccount\AccountSettings;
 
 final class AdminMenu
 {
     private const PAGE = 'pixel-store-toolkit';
     private const ACCOUNT = 'pixel-store-toolkit-account';
+    private const NAVIGATION = 'pixel-store-toolkit-navigation';
     private const MODULES = 'pixel-store-toolkit-modules';
     private const CAPABILITY = 'manage_options';
 
@@ -46,7 +48,7 @@ final class AdminMenu
         );
 
         foreach ($this->pages() as $slug => $page) {
-            $this->screenHooks[] = add_submenu_page(
+            $this->screenHooks[$slug] = add_submenu_page(
                 self::PAGE,
                 $page['title'],
                 $page['title'],
@@ -70,6 +72,17 @@ final class AdminMenu
             ['dashicons'],
             (string) filemtime(dirname($this->pluginFile) . '/' . $asset)
         );
+
+        if ($hook === ($this->screenHooks[self::NAVIGATION] ?? null)) {
+            $asset = 'assets/js/account-menu-admin.js';
+            wp_enqueue_script(
+                'pixel-store-toolkit-navigation-admin',
+                plugins_url($asset, $this->pluginFile),
+                [],
+                (string) filemtime(dirname($this->pluginFile) . '/' . $asset),
+                true
+            );
+        }
     }
 
     public function renderOverview(): void
@@ -87,6 +100,11 @@ final class AdminMenu
         $this->renderPage(self::MODULES);
     }
 
+    public function renderNavigation(): void
+    {
+        $this->renderPage(self::NAVIGATION);
+    }
+
     private function renderPage(string $slug): void
     {
         if (!current_user_can(self::CAPABILITY)) {
@@ -98,6 +116,7 @@ final class AdminMenu
         $accountEnabled = $this->moduleSettings->isEnabled($this->account);
         $moduleSettings = $this->moduleSettings;
         $accountOptions = $this->accountSettings->get();
+        $menuItems = $slug === self::NAVIGATION ? AccountNavigation::items(null, $accountOptions['navigation']) : [];
         $pageUrl = static fn (string $destination): string => add_query_arg('page', $destination, admin_url('admin.php'));
         $accountPage = self::ACCOUNT;
         $modulesPage = self::MODULES;
@@ -121,6 +140,15 @@ final class AdminMenu
                 'icon' => 'admin-users',
                 'callback' => 'renderAccount',
                 'view' => 'account.php',
+                'form' => 'pst-admin-account-form',
+            ],
+            self::NAVIGATION => [
+                'title' => __('منوهای حساب', 'pixel-store-toolkit'),
+                'description' => __('ترتیب لینک‌ها و محل نمایش هرکدام را انتخاب کنید.', 'pixel-store-toolkit'),
+                'icon' => 'menu-alt3',
+                'callback' => 'renderNavigation',
+                'view' => 'account-navigation.php',
+                'form' => 'pst-admin-navigation-form',
             ],
             self::MODULES => [
                 'title' => __('ماژول‌ها', 'pixel-store-toolkit'),
@@ -128,6 +156,7 @@ final class AdminMenu
                 'icon' => 'grid-view',
                 'callback' => 'renderModules',
                 'view' => 'modules.php',
+                'form' => 'pst-admin-modules-form',
             ],
         ];
     }

@@ -6,6 +6,27 @@ namespace PixelStoreToolkit\Modules\CustomerAccount;
 
 final class AccountNavigation
 {
+    public static function items(?string $location = null, ?array $preferences = null): array
+    {
+        $items = wc_get_account_menu_items();
+        $preferences ??= (new AccountSettings())->get()['navigation'];
+        $ordered = [];
+
+        foreach ($preferences as $endpoint => $row) {
+            if (!isset($items[$endpoint])) {
+                continue;
+            }
+
+            if ($location === null || $row[$location] !== '0') {
+                $ordered[$endpoint] = $items[$endpoint];
+            }
+            unset($items[$endpoint]);
+        }
+
+        // New WooCommerce endpoints are visible until the administrator configures them.
+        return $ordered + $items;
+    }
+
     public static function label(string $endpoint, string $label): string
     {
         if (get_locale() !== 'fa_IR') {

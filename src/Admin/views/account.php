@@ -49,6 +49,24 @@ $option = AccountSettings::OPTION;
                 </select>
             </label>
 
+            <?php
+            $dashboardOptions = [
+                'order_stats' => __('کارت‌های آمار سفارش', 'pixel-store-toolkit'),
+                'shortcuts' => __('لینک‌های دسترسی سریع', 'pixel-store-toolkit'),
+            ];
+            foreach ($dashboardOptions as $key => $label) :
+                $field = $option . '[' . $key . ']';
+                ?>
+                <label class="pst-admin-field">
+                    <span class="pst-admin-field__text"><strong><?php echo esc_html($label); ?></strong></span>
+                    <span class="pst-admin-field__control">
+                        <input type="hidden" name="<?php echo esc_attr($field); ?>" value="0">
+                        <input class="pst-admin-switch" type="checkbox" name="<?php echo esc_attr($field); ?>"
+                            value="1" <?php checked($accountOptions[$key], '1'); ?>>
+                    </span>
+                </label>
+            <?php endforeach; ?>
+
         </section>
     </form>
 

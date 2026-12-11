@@ -14,9 +14,11 @@ $title = isset($items[$current])
     <div class="pst-account-masthead__location">
         <span class="pst-account-symbol dashicons dashicons-<?php echo esc_attr(AccountNavigation::icon($current)); ?>" aria-hidden="true"></span>
         <div>
-            <a href="<?php echo esc_url(wc_get_account_endpoint_url('dashboard')); ?>">
-                <?php esc_html_e('حساب کاربری', 'pixel-store-toolkit'); ?>
-            </a>
+            <?php if (isset(AccountNavigation::items('panel')['dashboard'])) : ?>
+                <a href="<?php echo esc_url(wc_get_account_endpoint_url('dashboard')); ?>">
+                    <?php esc_html_e('حساب کاربری', 'pixel-store-toolkit'); ?>
+                </a>
+            <?php endif; ?>
             <strong><?php echo esc_html($title); ?></strong>
         </div>
     </div>

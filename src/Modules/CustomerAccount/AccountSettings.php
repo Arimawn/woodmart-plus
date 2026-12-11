@@ -13,6 +13,9 @@ final class AccountSettings
         'accent_color' => '#087b6c',
         'recent_orders' => '1',
         'order_limit' => 3,
+        'order_stats' => '1',
+        'shortcuts' => '1',
+        'navigation' => [],
     ];
 
     public function register(): void
@@ -31,7 +34,14 @@ final class AccountSettings
 
     public function sanitize(mixed $input): array
     {
-        return array_replace($this->get(), $this->validValues($input));
+        $saved = $this->get();
+        $updated = $this->validValues($input);
+
+        if (isset($updated['navigation'])) {
+            $updated['navigation'] += $saved['navigation'];
+        }
+
+        return array_replace($saved, $updated);
     }
 
     private function validValues(mixed $input): array
@@ -47,10 +57,11 @@ final class AccountSettings
             $values['accent_color'] = strtolower($color);
         }
 
-        $showOrders = $input['recent_orders'] ?? null;
-
-        if ($showOrders === '1' || $showOrders === '0') {
-            $values['recent_orders'] = $showOrders;
+        foreach (['recent_orders', 'order_stats', 'shortcuts'] as $key) {
+            $value = $input[$key] ?? null;
+            if ($value === '1' || $value === '0') {
+                $values[$key] = $value;
+            }
         }
 
         $limit = $input['order_limit'] ?? null;
@@ -61,6 +72,21 @@ final class AccountSettings
 
         if (in_array($limit, self::ORDER_LIMITS, true)) {
             $values['order_limit'] = $limit;
+        }
+
+        if (isset($input['navigation']) && is_array($input['navigation'])) {
+            $values['navigation'] = [];
+            foreach ($input['navigation'] as $endpoint => $row) {
+                if (!is_string($endpoint) || !preg_match('/\A[a-z0-9_-]{1,100}\z/', $endpoint) || !is_array($row)) {
+                    continue;
+                }
+
+                $panel = $row['panel'] ?? null;
+                $header = $row['header'] ?? null;
+                if (in_array($panel, ['0', '1'], true) && in_array($header, ['0', '1'], true)) {
+                    $values['navigation'][$endpoint] = ['panel' => $panel, 'header' => $header];
+                }
+            }
         }
 
         return $values;

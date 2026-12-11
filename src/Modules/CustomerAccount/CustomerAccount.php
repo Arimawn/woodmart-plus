@@ -35,6 +35,7 @@ final class CustomerAccount implements Module
     public function register(): void
     {
         (new WoodMartAccountLayout())->register();
+        (new WoodMartHeaderMenu($this->settings))->register();
         add_filter('wc_get_template', [$this, 'accountTemplate'], 20, 2);
         add_action('woocommerce_before_template_part', [$this, 'openAccount'], 10, 4);
         add_action('woocommerce_after_template_part', [$this, 'closeAccount'], 10, 1);
@@ -113,7 +114,7 @@ final class CustomerAccount implements Module
         }
 
         $settings = $this->settings->get();
-        $menu = wc_get_account_menu_items();
+        $menu = AccountNavigation::items('panel', $settings['navigation']);
 
         if ($settings['recent_orders'] !== '1' || !isset($menu['orders'])) {
             return;

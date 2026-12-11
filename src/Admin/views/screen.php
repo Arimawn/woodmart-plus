@@ -2,7 +2,7 @@
 
 defined('ABSPATH') || exit;
 ?>
-<div class="wrap pst-admin">
+<div class="wrap pst-admin<?php echo $page['view'] === 'account-navigation.php' ? ' pst-admin--navigation' : ''; ?>">
     <aside class="pst-admin-sidebar">
         <div class="pst-admin-brand">
             <span class="pst-admin-brand__mark dashicons dashicons-grid-view" aria-hidden="true"></span>
@@ -26,10 +26,10 @@ defined('ABSPATH') || exit;
                     <p><?php echo esc_html($page['description']); ?></p>
                 </div>
             </div>
-            <?php if ($slug === $accountPage || $slug === $modulesPage) : ?>
+            <?php if (isset($page['form'])) : ?>
                 <div class="pst-admin-header__action">
                     <button class="button button-primary pst-admin-save" type="submit"
-                        form="<?php echo $slug === $accountPage ? 'pst-admin-account-form' : 'pst-admin-modules-form'; ?>">
+                        form="<?php echo esc_attr($page['form']); ?>">
                         <?php esc_html_e('ذخیرهٔ تغییرات', 'pixel-store-toolkit'); ?>
                     </button>
                 </div>

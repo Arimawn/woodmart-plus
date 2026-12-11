@@ -2,13 +2,15 @@
 
 use PixelStoreToolkit\Modules\CustomerAccount\AccountNavigation;
 use PixelStoreToolkit\Modules\CustomerAccount\AccountOrders;
+use PixelStoreToolkit\Modules\CustomerAccount\AccountSettings;
 use PixelStoreToolkit\Modules\CustomerAccount\WoodMartAccountLayout;
 
 defined('ABSPATH') || exit;
 
 $customer = wp_get_current_user();
 $name = trim($customer->first_name ?: $customer->display_name);
-$menu = wc_get_account_menu_items();
+$options = (new AccountSettings())->get();
+$menu = AccountNavigation::items('panel', $options['navigation']);
 $shortcuts = array_intersect(['edit-address', 'edit-account', 'downloads', 'payment-methods'], array_keys($menu));
 ?>
 <div class="pst-account-dashboard">
@@ -23,7 +25,9 @@ $shortcuts = array_intersect(['edit-address', 'edit-account', 'downloads', 'paym
                     echo esc_html($greeting);
                     ?>
                 </h2>
-                <p><?php esc_html_e('سفارش‌های اخیر و تنظیمات حسابت اینجاست.', 'pixel-store-toolkit'); ?></p>
+                <?php if (isset($menu['orders'])) : ?>
+                    <p><?php esc_html_e('برای دیدن وضعیت خریدها، سفارش‌هایت را باز کن.', 'pixel-store-toolkit'); ?></p>
+                <?php endif; ?>
             </div>
         </div>
         <?php if (isset($menu['orders'])) : ?>
@@ -34,7 +38,7 @@ $shortcuts = array_intersect(['edit-address', 'edit-account', 'downloads', 'paym
         <?php endif; ?>
     </header>
 
-    <?php if (isset($menu['orders']) && $customer->ID > 0) : ?>
+    <?php if ($options['order_stats'] === '1' && isset($menu['orders']) && $customer->ID > 0) : ?>
         <dl class="pst-account-figures">
             <div>
                 <span class="pst-account-symbol pst-account-symbol--neutral dashicons dashicons-clipboard" aria-hidden="true"></span>
@@ -60,7 +64,7 @@ $shortcuts = array_intersect(['edit-address', 'edit-account', 'downloads', 'paym
     do_action('woocommerce_after_my_account');
     ?>
 
-    <?php if ($shortcuts) : ?>
+    <?php if ($options['shortcuts'] === '1' && $shortcuts) : ?>
         <nav class="pst-account-shortcuts" aria-label="<?php esc_attr_e('دسترسی سریع', 'pixel-store-toolkit'); ?>">
             <?php foreach ($shortcuts as $endpoint) : ?>
                 <a href="<?php echo esc_url(wc_get_account_endpoint_url($endpoint)); ?>">

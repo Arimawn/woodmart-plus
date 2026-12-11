@@ -7,7 +7,7 @@ defined('ABSPATH') || exit;
 $customer = wp_get_current_user();
 $name = trim($customer->display_name) ?: __('حساب مشتری', 'pixel-store-toolkit');
 $initial = wp_html_excerpt($name, 1, '');
-$items = wc_get_account_menu_items();
+$items = AccountNavigation::items('panel');
 $current = AccountNavigation::activeItem($items);
 ?>
 <div class="pst-account-sidebar">
@@ -23,6 +23,7 @@ $current = AccountNavigation::activeItem($items);
         </div>
     </div>
     <?php do_action('woocommerce_before_account_navigation'); ?>
+    <?php if ($items) : ?>
     <nav class="woocommerce-MyAccount-navigation pst-account-nav" aria-label="<?php esc_attr_e('صفحه‌های حساب مشتری', 'pixel-store-toolkit'); ?>">
         <ul class="pst-account-nav__list">
             <?php foreach ($items as $endpoint => $label) : ?>
@@ -40,5 +41,6 @@ $current = AccountNavigation::activeItem($items);
             <?php endforeach; ?>
         </ul>
     </nav>
+    <?php endif; ?>
     <?php do_action('woocommerce_after_account_navigation'); ?>
 </div>
